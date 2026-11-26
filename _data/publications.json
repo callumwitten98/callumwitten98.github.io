@@ -1,11 +1,22 @@
 {
   "stats": {
-    "papers": 36,
-    "first_author": 8,
+    "papers": 37,
+    "first_author": 9,
     "citations": 2335,
     "h_index": 23
   },
   "first_author": [
+    {
+      "year": "2026",
+      "title": "Quasi-hostless LRDs with intrinsically red, faint UV continua",
+      "authors": "<strong>Callum Witten</strong>, Andrea Weibel, Pascal A. Oesch &amp; others",
+      "venue": "Submitted to A&amp;A",
+      "bibcode": "2026arXiv261128209W",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261128209W/abstract",
+      "arxiv_id": "2611.28209",
+      "arxiv_url": "https://arxiv.org/abs/2611.28209",
+      "citations": 0
+    },
     {
       "year": "2026",
       "title": "Not all protoclusters host evolved galaxies: Evidence for reduced environmental effects in a lower halo mass protocluster at z = 7.66",
