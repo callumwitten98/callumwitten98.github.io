@@ -2,7 +2,7 @@
   "stats": {
     "papers": 37,
     "first_author": 9,
-    "citations": 2395,
+    "citations": 2381,
     "h_index": 23
   },
   "first_author": [
@@ -118,7 +118,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2026Natur.656..329N/abstract",
       "arxiv_id": "2503.16596",
       "arxiv_url": "https://arxiv.org/abs/2503.16596",
-      "citations": 352
+      "citations": 348
     },
     {
       "year": "2026",
@@ -217,7 +217,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260403370J/abstract",
       "arxiv_id": "2604.03370",
       "arxiv_url": "https://arxiv.org/abs/2604.03370",
-      "citations": 44
+      "citations": 42
     },
     {
       "year": "2026",
@@ -272,7 +272,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2026OJAp....956033N/abstract",
       "arxiv_id": "2505.11263",
       "arxiv_url": "https://arxiv.org/abs/2505.11263",
-      "citations": 257
+      "citations": 255
     },
     {
       "year": "2026",
@@ -294,7 +294,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2025MNRAS.544.3900J/abstract",
       "arxiv_id": "2501.13082",
       "arxiv_url": "https://arxiv.org/abs/2501.13082",
-      "citations": 210
+      "citations": 206
     },
     {
       "year": "2025",
@@ -371,7 +371,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.1033B/abstract",
       "arxiv_id": "2305.11932",
       "arxiv_url": "https://arxiv.org/abs/2305.11932",
-      "citations": 71
+      "citations": 70
     },
     {
       "year": "2023",
@@ -382,7 +382,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2023MNRAS.523.5468S/abstract",
       "arxiv_id": "2303.07931",
       "arxiv_url": "https://arxiv.org/abs/2303.07931",
-      "citations": 89
+      "citations": 88
     },
     {
       "year": "2023",
