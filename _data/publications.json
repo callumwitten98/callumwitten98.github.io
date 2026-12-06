@@ -2,7 +2,7 @@
   "stats": {
     "papers": 37,
     "first_author": 9,
-    "citations": 2382,
+    "citations": 2380,
     "h_index": 23
   },
   "first_author": [
@@ -239,7 +239,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260320362M/abstract",
       "arxiv_id": "2603.20362",
       "arxiv_url": "https://arxiv.org/abs/2603.20362",
-      "citations": 37
+      "citations": 36
     },
     {
       "year": "2026",
@@ -349,7 +349,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2024A%26A...687A..67M/abstract",
       "arxiv_id": "2306.00953",
       "arxiv_url": "https://arxiv.org/abs/2306.00953",
-      "citations": 145
+      "citations": 144
     },
     {
       "year": "2024",
