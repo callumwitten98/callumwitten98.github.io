@@ -2,7 +2,7 @@
   "stats": {
     "papers": 37,
     "first_author": 9,
-    "citations": 2379,
+    "citations": 2378,
     "h_index": 22
   },
   "first_author": [
@@ -338,7 +338,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.534..523C/abstract",
       "arxiv_id": "2311.02051",
       "arxiv_url": "https://arxiv.org/abs/2311.02051",
-      "citations": 210
+      "citations": 209
     },
     {
       "year": "2024",
@@ -360,7 +360,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.6139S/abstract",
       "arxiv_id": "2310.01112",
       "arxiv_url": "https://arxiv.org/abs/2310.01112",
-      "citations": 158
+      "citations": 159
     },
     {
       "year": "2024",
@@ -404,7 +404,7 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2022A%26A...667L...3L/abstract",
       "arxiv_id": "2208.04930",
       "arxiv_url": "https://arxiv.org/abs/2208.04930",
-      "citations": 63
+      "citations": 62
     },
     {
       "year": "2022",
