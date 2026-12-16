@@ -2,8 +2,8 @@
   "stats": {
     "papers": 37,
     "first_author": 9,
-    "citations": 2416,
-    "h_index": 23
+    "citations": 2379,
+    "h_index": 22
   },
   "first_author": [
     {
@@ -109,6 +109,17 @@
   ],
   "second_author": [],
   "co_authored": [
+    {
+      "year": "2026",
+      "title": "The search for Population III: Confirmation of a HeII emitter with no metal lines at z=10.6",
+      "authors": "Roberto Maiolino, Hannah Übler &amp; others including <strong>Callum Witten</strong>",
+      "venue": "MNRAS",
+      "bibcode": "2026MNRAS.tmp.2144M",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/2026MNRAS.tmp.2144M/abstract",
+      "arxiv_id": "2603.20362",
+      "arxiv_url": "https://arxiv.org/abs/2603.20362",
+      "citations": 0
+    },
     {
       "year": "2026",
       "title": "A gas-enshrouded and gas-reddened black hole at cosmic dawn",
@@ -229,17 +240,6 @@
       "arxiv_id": "2503.11752",
       "arxiv_url": "https://arxiv.org/abs/2503.11752",
       "citations": 105
-    },
-    {
-      "year": "2026",
-      "title": "The search for Population III: Confirmation of a HeII emitter with no metal lines at z=10.6",
-      "authors": "Roberto Maiolino, Hannah Übler &amp; others including <strong>Callum Witten</strong>",
-      "venue": "Submitted to MNRAS",
-      "bibcode": "2026arXiv260320362M",
-      "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260320362M/abstract",
-      "arxiv_id": "2603.20362",
-      "arxiv_url": "https://arxiv.org/abs/2603.20362",
-      "citations": 37
     },
     {
       "year": "2026",
