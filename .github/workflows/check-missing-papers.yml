@@ -1,0 +1,95 @@
+name: Check for papers missing from the SciX library
+
+# One-off diagnostic: compares the SciX library the tracker reads with every
+# paper SciX/ADS lists under Callum Witten's name or ORCID, and looks up the
+# PRIMER data release paper. Writes _reports/missing-papers.md. Safe to delete.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/check-missing-papers.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare library with author and ORCID searches
+        env:
+          ADS_TOKEN: ${{ secrets.ADS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.parse, urllib.request
+          API = "https://api.adsabs.harvard.edu/v1"
+          LIB = "GMHWLZNeQGedFToaW4i9uw"
+          H = {"Authorization": "Bearer " + os.environ["ADS_TOKEN"].strip(), "Content-Type": "application/json"}
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(API + path, headers=H), timeout=90) as r:
+                  return json.load(r)
+          def search(q, fl="bibcode,title,author,identifier,doctype,pubdate,orcid_pub,orcid_user,orcid_other,property", rows=2000):
+              return get("/search/query?" + urllib.parse.urlencode({"q": q, "fl": fl, "rows": rows, "sort": "date desc"}))["response"]
+          def arxiv(d):
+              for i in d.get("identifier") or []:
+                  m = re.match(r"(?:arXiv:)?(\d{4}\.\d{4,5})(?:v\d+)?$", i)
+                  if m: return m.group(1)
+          def key(d): return arxiv(d) or d["bibcode"]
+          out = []
+          # 1. The library itself
+          meta = get("/biblib/libraries/%s?rows=1" % LIB)["metadata"]
+          raw = get("/biblib/libraries/%s?rows=2000&raw=true" % LIB)
+          lib = search("docs(library/%s)" % LIB)
+          lib_keys = {key(d) for d in lib["docs"]}
+          lib_bibs = {d["bibcode"] for d in lib["docs"]}
+          out.append("## Library\n\n- name: %s\n- num_documents (library metadata): %s\n- raw bibcodes stored: %d\n- papers the tracker's search returns: %d\n" % (meta.get("name"), meta.get("num_documents"), len(raw.get("documents", [])), lib["numFound"]))
+          stale = [b for b in raw.get("documents", []) if b not in lib_bibs]
+          if stale:
+              out.append("Stored bibcodes that the search does not return (the tracker cannot see these): %s\n" % ", ".join(stale))
+          # 2. Everything under the name or the ORCID
+          found = {}
+          queries = {
+              "orcid": 'orcid:"0000-0002-1369-6452"',
+              "name": 'author:"Witten, C" year:2019-2027 collection:astronomy',
+          }
+          for label, q in queries.items():
+              r = search(q)
+              out.append("- search `%s` (%s): %d results" % (q, label, r["numFound"]))
+              for d in r["docs"]:
+                  k = key(d)
+                  if k not in lib_keys:
+                      found.setdefault(k, (d, set()))[1].add(label)
+          out.append("\n## In SciX/ADS under your name or ORCID but not in the library\n")
+          for k, (d, how) in sorted(found.items(), key=lambda kv: kv[1][0].get("pubdate", ""), reverse=True):
+              authors = d.get("author") or []
+              pos = [i + 1 for i, a in enumerate(authors) if a.lower().startswith("witten")]
+              out.append("- %s | %s | %s | arXiv:%s | found by %s | Witten at position %s of %d (as %s) | doctype %s" % (
+                  d.get("pubdate"), (d.get("title") or ["?"])[0], d["bibcode"], arxiv(d), "+".join(sorted(how)),
+                  pos, len(authors), [authors[p - 1] for p in pos], d.get("doctype")))
+          # 3. The PRIMER data release paper specifically
+          out.append("\n## PRIMER data release paper\n")
+          for q in ['identifier:"arXiv:2612.27221"', 'title:"PRIMER Data Release"']:
+              r = search(q)
+              out.append("- search `%s`: %d results" % (q, r["numFound"]))
+              for d in r["docs"]:
+                  authors = d.get("author") or []
+                  pos = [i + 1 for i, a in enumerate(authors) if "witten" in a.lower()]
+                  near = [a for a in authors if a.lower().startswith(("wit", "whit", "wi"))]
+                  out.append("  - %s | %s | %d authors | Witten positions %s | names starting Wi: %s | in library: %s | pubdate %s" % (
+                      d["bibcode"], (d.get("title") or ["?"])[0], len(authors), pos, near, key(d) in lib_keys, d.get("pubdate")))
+                  if not pos:
+                      out.append("  - full author list: %s" % "; ".join(authors))
+          os.makedirs("_reports", exist_ok=True)
+          open("_reports/missing-papers.md", "w").write("\n".join(out) + "\n")
+          print("\n".join(out))
+          PY
+      - name: Save report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _reports/missing-papers.md
+          git commit -m "Report: papers missing from the SciX library"
+          git pull --rebase origin main
+          git push
