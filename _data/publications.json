@@ -1,6 +1,6 @@
 {
   "stats": {
-    "papers": 37,
+    "papers": 39,
     "first_author": 9,
     "citations": 2412,
     "h_index": 23
@@ -109,6 +109,28 @@
   ],
   "second_author": [],
   "co_authored": [
+    {
+      "year": "2026",
+      "title": "JWST PRIMER Data Release: deep and wide NIRCam+MIRI imaging covering the COSMOS and UDS JWST/HST Treasury extragalactic survey fields",
+      "authors": "Daniel K. Magee, Pablo G. Perez-Gonzalez &amp; others including <strong>Callum Witten</strong>",
+      "venue": "Submitted to ApJS",
+      "bibcode": "2026arXiv261227221M",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261227221M/abstract",
+      "arxiv_id": "2612.27221",
+      "arxiv_url": "https://arxiv.org/abs/2612.27221",
+      "citations": 0
+    },
+    {
+      "year": "2026",
+      "title": "JADES: Influence of Environmental Overdensity on Variations from the Star-Forming Main-Sequence between 1&lt;z&lt;8",
+      "authors": "Petra Mengistu, Brant Robertson &amp; others including <strong>Callum Witten</strong>",
+      "venue": "Submitted to AAS Journals",
+      "bibcode": "2026arXiv261223236M",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261223236M/abstract",
+      "arxiv_id": "2612.23236",
+      "arxiv_url": "https://arxiv.org/abs/2612.23236",
+      "citations": 0
+    },
     {
       "year": "2026",
       "title": "The search for Population III: Confirmation of a HeII emitter with no metal lines at z=10.6",
