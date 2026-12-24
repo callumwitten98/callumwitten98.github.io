@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the publication list and stats from a SciX (NASA ADS) library.
+"""Build the publication list and stats from SciX (NASA ADS).
+
+Papers come from two places, merged: a search of SciX for your name (journal
+articles and arXiv preprints only), and your SciX library, for anything the
+name search misses or anything else you want listed.
 
 Run daily by .github/workflows/update-publications.yml. Needs the ADS_TOKEN
 environment variable (a SciX/ADS API token). Uses only the Python standard
@@ -20,7 +24,17 @@ import urllib.request
 
 # --- Settings you might want to change ---------------------------------------
 
-LIBRARY_ID = "GMHWLZNeQGedFToaW4i9uw"  # the SciX library holding your papers
+LIBRARY_ID = "GMHWLZNeQGedFToaW4i9uw"  # your SciX library: everything in it is always listed
+
+# The name search. It finds journal articles and arXiv preprints with any author
+# "Witten, C..." in astronomy since 2020, so new papers appear without you adding
+# them to the library. Proposals, data catalogues, theses and conference
+# abstracts are left out (add one to the library to list it anyway).
+AUTHOR_QUERY = 'author:"Witten, C" year:2020- collection:astronomy doctype:(article OR eprint)'
+
+# Papers the name search finds that are not yours (another C. Witten), by arXiv
+# ID or bibcode. They are left out even if they are in the library.
+EXCLUDE = set()
 MY_LAST_NAME = "Witten"
 MY_FIRST_INITIAL = "C"
 MY_DISPLAY_NAME = "Callum Witten"
@@ -54,7 +68,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML_OUT = os.path.join(ROOT, "_includes", "publications_generated.html")
 JSON_OUT = os.path.join(ROOT, "_data", "publications.json")
 
-FIELDS = "bibcode,title,author,year,pub,volume,page,identifier,pubnote,comment,citation_count,doctype"
+FIELDS = "bibcode,title,author,year,pubdate,pub,volume,page,identifier,pubnote,comment,citation_count,doctype"
 
 
 # --- Talking to SciX ---------------------------------------------------------
@@ -71,11 +85,22 @@ def api(path, payload=None):
         return json.load(response)
 
 
-def fetch_papers():
-    query = urllib.parse.urlencode(
-        {"q": "docs(library/%s)" % LIBRARY_ID, "fl": FIELDS, "rows": 2000, "sort": "date desc, bibcode desc"}
-    )
+def search(q):
+    query = urllib.parse.urlencode({"q": q, "fl": FIELDS, "rows": 2000, "sort": "date desc, bibcode desc"})
     return api("/search/query?" + query)["response"]["docs"]
+
+
+def fetch_papers():
+    """Your library plus the name search, without duplicates, newest first."""
+    papers = {}
+    library = search("docs(library/%s)" % LIBRARY_ID)
+    # Keep name-search results only where an author really matches your name.
+    found = [p for p in search(AUTHOR_QUERY) if any(is_me(a) for a in p.get("author") or [])]
+    for paper in library + found:
+        if paper["bibcode"] in EXCLUDE or arxiv_id(paper) in EXCLUDE:
+            continue
+        papers.setdefault(paper["bibcode"], paper)
+    return sorted(papers.values(), key=lambda p: (p.get("pubdate") or "", p["bibcode"]), reverse=True)
 
 
 def fetch_metrics(bibcodes):
@@ -241,7 +266,7 @@ def render(stats, groups):
 def main():
     papers = fetch_papers()
     if not papers:
-        sys.exit("The SciX library returned no papers; leaving the current list unchanged.")
+        sys.exit("SciX returned no papers; leaving the current list unchanged.")
 
     groups = {"first_author": [], "second_author": [], "co_authored": []}
     for paper in papers:
